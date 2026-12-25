@@ -23,7 +23,7 @@ export default function App() {
         className="mx-auto max-w-md px-4 pb-28"
         style={{ paddingTop: 'max(1.5rem, env(safe-area-inset-top))' }}
       >
-        <h1 className="mb-6 text-3xl font-bold tracking-tight">
+        <h1 className="mb-6 font-display text-4xl font-semibold">
           {tab === 'active' ? 'Punch Cards' : 'Finished'}
         </h1>
 
@@ -31,7 +31,7 @@ export default function App() {
           <>
             <button
               type="button"
-              className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-black text-lg font-semibold active:bg-black active:text-white"
+              className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-black font-display text-xl font-medium active:bg-black active:text-white"
             >
               <span aria-hidden className="text-2xl leading-none">+</span> Add card
             </button>

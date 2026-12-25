@@ -39,19 +39,19 @@ export default function PunchCard({ card, onToggleHole, actions }: Props) {
         {/* The label: always white with black text, so the goal is readable on every design */}
         <div className="rounded-2xl border-2 border-black bg-white px-4 py-3">
           <div className="flex items-baseline gap-3">
-            <h2 className="min-w-0 flex-1 text-lg leading-snug font-bold break-words">
+            <h2 className="min-w-0 flex-1 font-display text-xl leading-snug font-medium break-words">
               {card.goal || <span className="text-neutral-400">Your goal</span>}
             </h2>
-            <span className="shrink-0 text-base font-semibold tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
+            <span className="shrink-0 font-display text-lg font-medium tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
               {done} / {card.holes}
             </span>
             {actions}
           </div>
           {card.reward && (
-            <p className="mt-2 flex items-center gap-1.5 border-t border-dashed border-black/30 pt-2 text-sm">
+            <p className="mt-2 flex items-center gap-1.5 border-t border-dashed border-black/30 pt-2 text-[15px] font-medium">
               <GiftIcon />
               <span className="min-w-0 break-words">
-                <span className="font-semibold">Reward:</span> {card.reward}
+                <span className="font-extrabold">Reward:</span> {card.reward}
               </span>
             </p>
           )}
