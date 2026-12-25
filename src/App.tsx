@@ -1,15 +1,23 @@
 import { useState } from 'react'
+import type { Card } from './types'
 import TabBar, { type Tab } from './components/TabBar'
-import PunchCard from './components/PunchCard'
+import ActiveView from './components/ActiveView'
+import CardForm from './components/form/CardForm'
 import Gallery from './components/Gallery'
 import { useCards } from './lib/useCards'
+
+// Which form is open: none, "new card", or "edit this card".
+type FormState = null | { mode: 'new' } | { mode: 'edit'; card: Card }
 
 export default function App() {
   // Plain React state instead of a router: two tabs don't need URLs.
   const [tab, setTab] = useState<Tab>('active')
-  const { cards, setPunch } = useCards()
+  const [form, setForm] = useState<FormState>(null)
+  const { cards, addCard, editCard, deleteCard, setPunch } = useCards()
 
   if (import.meta.env.DEV && location.search.includes('gallery')) return <Gallery />
+
+  const activeCards = cards.filter(c => !c.completedAt)
 
   return (
     <div className="min-h-full">
@@ -22,24 +30,39 @@ export default function App() {
         </h1>
 
         {tab === 'active' ? (
-          <>
-            <button
-              type="button"
-              className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-black font-display text-xl font-medium active:bg-black active:text-white"
-            >
-              <span aria-hidden className="text-2xl leading-none">+</span> Add card
-            </button>
-            <div className="mt-6 space-y-6">
-              {cards.map(c => (
-                <PunchCard key={c.id} card={c} onPunch={(i, punch) => setPunch(c.id, i, punch)} />
-              ))}
-            </div>
-          </>
+          <ActiveView
+            cards={activeCards}
+            onAdd={() => setForm({ mode: 'new' })}
+            onEdit={card => setForm({ mode: 'edit', card })}
+            onPunch={setPunch}
+          />
         ) : (
           <p className="mt-10 text-center text-neutral-500">Finished cards will show up here.</p>
         )}
       </main>
       <TabBar tab={tab} onChange={setTab} />
+
+      {form && (
+        <CardForm
+          // `key` makes React start a fresh form when switching between cards
+          key={form.mode === 'edit' ? form.card.id : 'new'}
+          initial={form.mode === 'edit' ? form.card : undefined}
+          onCancel={() => setForm(null)}
+          onSave={input => {
+            if (form.mode === 'edit') editCard(form.card.id, input)
+            else addCard(input)
+            setForm(null)
+          }}
+          onDelete={
+            form.mode === 'edit'
+              ? () => {
+                  deleteCard(form.card.id)
+                  setForm(null)
+                }
+              : undefined
+          }
+        />
+      )}
     </div>
   )
 }

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import type { Card, Punch } from '../types'
 import { loadCards, requestPersistentStorage, saveCards } from './storage'
 import { newId } from './id'
-import { SAMPLE_CARDS } from '../data/samples'
 
 export type NewCard = Omit<Card, 'id' | 'punches' | 'createdAt' | 'completedAt'>
 
@@ -12,8 +11,7 @@ export type NewCard = Omit<Card, 'id' | 'punches' | 'createdAt' | 'completedAt'>
  */
 export function useCards() {
   // The function form of useState runs only once, on first render — so we read storage once.
-  // (Step 3 only: if nothing is saved yet, start with the sample cards so there's something to punch.)
-  const [cards, setCards] = useState<Card[]>(() => loadCards() ?? SAMPLE_CARDS)
+  const [cards, setCards] = useState<Card[]>(() => loadCards() ?? [])
 
   // Save whenever `cards` changes. useEffect = "after rendering, do this side effect".
   useEffect(() => saveCards(cards), [cards])

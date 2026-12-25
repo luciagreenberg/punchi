@@ -12,6 +12,14 @@ type Props = {
   actions?: React.ReactNode
 }
 
+export function PencilIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z" />
+    </svg>
+  )
+}
+
 export function GiftIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -44,11 +52,11 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
       <div className="relative p-4">
         {/* The label: always white with black text, so the goal is readable on every design */}
         <div className="rounded-2xl border-2 border-black bg-white px-4 py-3">
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-start gap-3">
             <h2 className="min-w-0 flex-1 font-display text-xl leading-snug font-medium break-words">
               {card.goal || <span className="text-neutral-400">Your goal</span>}
             </h2>
-            <span className="shrink-0 font-display text-lg font-medium tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
+            <span className="shrink-0 pt-px font-display text-lg font-medium tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
               {done} / {card.holes}
             </span>
             {actions}
