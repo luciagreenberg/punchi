@@ -7,7 +7,7 @@ import { useCards } from './lib/useCards'
 export default function App() {
   // Plain React state instead of a router: two tabs don't need URLs.
   const [tab, setTab] = useState<Tab>('active')
-  const { cards, toggleHole } = useCards()
+  const { cards, setPunch } = useCards()
 
   if (import.meta.env.DEV && location.search.includes('gallery')) return <Gallery />
 
@@ -31,7 +31,7 @@ export default function App() {
             </button>
             <div className="mt-6 space-y-6">
               {cards.map(c => (
-                <PunchCard key={c.id} card={c} onToggleHole={i => toggleHole(c.id, i)} />
+                <PunchCard key={c.id} card={c} onPunch={(i, punch) => setPunch(c.id, i, punch)} />
               ))}
             </div>
           </>

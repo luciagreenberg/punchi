@@ -1,17 +1,28 @@
-import type { Card, PatternId } from '../types'
+import type { Card, PatternId, PunchShape } from '../types'
 import { findColorway } from './colorways'
 import { newId } from '../lib/id'
 
-// Temporary demo cards for step 2 — replaced by saved cards in step 3.
-const make = (goal: string, holes: number, done: number, pattern: PatternId, colorwayId: string, reward?: string): Card => {
+// Temporary demo cards — removed once the "Add card" form exists (step 4).
+const jitter = () => ({ x: Math.random() * 0.3 - 0.15, y: Math.random() * 0.3 - 0.15, r: Math.random() * 24 - 12 })
+
+const make = (
+  goal: string,
+  holes: number,
+  done: number,
+  pattern: PatternId,
+  punchShape: PunchShape,
+  colorwayId: string,
+  reward?: string,
+): Card => {
   const cw = findColorway(colorwayId)!
   return {
     id: newId(),
     goal,
     reward,
     holes,
-    punched: Array.from({ length: holes }, (_, i) => i < done),
+    punches: Array.from({ length: holes }, (_, i) => (i < done ? jitter() : null)),
     pattern,
+    punchShape,
     bg: cw.bg,
     fg: cw.fg,
     colorwayId,
@@ -20,11 +31,12 @@ const make = (goal: string, holes: number, done: number, pattern: PatternId, col
 }
 
 export const SAMPLE_CARDS: Card[] = [
-  make('Go to the gym', 10, 7, 'hearts', 'strawberry-latte', 'New running shoes'),
-  make('Read 20 pages', 5, 2, 'zigzag', 'butterfly-clip'),
-  make('Drink 8 glasses of water', 20, 12, 'dots', 'midnight', 'Sushi night'),
-  make('Study for stats', 10, 3, 'stripes', 'matcha'),
-  make('Meditate', 10, 5, 'checkers', 'cherry', 'Face mask + bath'),
-  make('Practice guitar', 5, 1, 'stars', 'arcade'),
-  make('No phone after 11pm', 7, 4, 'plain', 'classic'),
+  make('Go to the gym', 10, 7, 'hearts', 'heart', 'strawberry-latte', 'New running shoes'),
+  make('Read 20 pages', 5, 2, 'zigzag', 'flower', 'butterfly-clip'),
+  make('Drink 8 glasses of water', 20, 12, 'dots', 'star', 'midnight', 'Sushi night'),
+  make('Study for stats', 10, 3, 'stripes', 'clover', 'matcha'),
+  make('Meditate', 10, 5, 'checkers', 'moon', 'cherry', 'Face mask + bath'),
+  make('Practice guitar', 5, 1, 'stars', 'sparkle', 'arcade'),
+  make('No phone after 11pm', 7, 4, 'plain', 'circle', 'classic'),
+  make('Journal', 5, 3, 'plain', 'diamond', 'monochrome'),
 ]

@@ -19,65 +19,51 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* ---------- Punch sparkle ---------- */
-/* Each sparkle starts at the hole's center, rotates to its own angle (--a),
-   then flies outward by its own distance (--d) while fading out. */
-.sparkle-bit {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--s, 14px);
-  height: var(--s, 14px);
-  animation: sparkle-fly 650ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+/* ---------- Punch animation ---------- */
+/* transform-box: fill-box makes CSS transforms on SVG shapes spin around their own center */
+.chad-fall,
+.glint {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes sparkle-fly {
+/* The punched-out piece pops up a touch, then drops, tumbles and fades */
+.chad-fall {
+  animation: chad-fall 750ms cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
+}
+@keyframes chad-fall {
   0% {
-    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.2);
+    transform: translate(0, 0) rotate(0) scale(1);
     opacity: 1;
   }
-  65% {
+  15% {
+    transform: translate(1px, -3px) rotate(-8deg) scale(1.04);
     opacity: 1;
   }
   100% {
-    transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1) rotate(120deg);
+    transform: translate(10px, 34px) rotate(70deg) scale(0.75);
     opacity: 0;
   }
 }
-.sparkle-ring {
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 3px solid;
-  animation: sparkle-ring 450ms ease-out forwards;
+/* Glints grow, turn a little, and shrink away */
+.glint {
+  transform: scale(0);
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.35)); /* keeps pale glints visible */
+  animation: glint 520ms ease-in-out forwards;
 }
-@keyframes sparkle-ring {
-  from {
-    transform: scale(0.85);
-    opacity: 1;
+@keyframes glint {
+  0% {
+    transform: scale(0) rotate(0);
   }
-  to {
-    transform: scale(1.7);
-    opacity: 0;
+  45% {
+    transform: scale(1) rotate(25deg);
   }
-}
-/* The star "pops" in when a hole is punched */
-.punch-pop {
-  animation: punch-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-@keyframes punch-pop {
-  from {
-    transform: scale(0.3);
-  }
-  to {
-    transform: scale(1);
+  100% {
+    transform: scale(0) rotate(60deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sparkle-bit,
-  .sparkle-ring {
+  .chad-fall,
+  .glint {
     display: none;
-  }
-  .punch-pop {
-    animation: none;
   }
 }

@@ -23,11 +23,12 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/**
- * Pick the card color that shows up best against white (used for the punch mark
- * inside a white hole). Falls back to near-black if neither card color is dark enough.
- */
-export function accentOnWhite(fg: string, bg: string): string {
-  const best = contrast(fg, '#ffffff') >= contrast(bg, '#ffffff') ? fg : bg
-  return contrast(best, '#ffffff') >= 2.2 ? best : '#111111'
+/** Black or white — whichever reads better on top of `bg`. */
+export function inkOn(bg: string): string {
+  return contrast('#111111', bg) >= contrast('#ffffff', bg) ? '#111111' : '#ffffff'
+}
+
+/** Color for the twinkles: the card's pattern color if it stands out from the background, else black/white. */
+export function glintColor(fg: string, bg: string): string {
+  return contrast(fg, bg) >= 1.8 ? fg : inkOn(bg)
 }

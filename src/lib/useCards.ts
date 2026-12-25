@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import type { Card } from '../types'
+import type { Card, Punch } from '../types'
 import { loadCards, requestPersistentStorage, saveCards } from './storage'
 import { newId } from './id'
 import { SAMPLE_CARDS } from '../data/samples'
 
-export type NewCard = Omit<Card, 'id' | 'punched' | 'createdAt' | 'completedAt'>
+export type NewCard = Omit<Card, 'id' | 'punches' | 'createdAt' | 'completedAt'>
 
 /**
  * A custom hook: one place that owns the list of cards and every way to change it.
@@ -29,7 +29,7 @@ export function useCards() {
       const card: Card = {
         ...input,
         id: newId(),
-        punched: Array(input.holes).fill(false),
+        punches: Array(input.holes).fill(null),
         createdAt: Date.now(),
       }
       setCards(cs => [card, ...cs])
@@ -40,7 +40,7 @@ export function useCards() {
       update(id, c => ({
         ...c,
         ...input,
-        punched: Array.from({ length: input.holes }, (_, i) => c.punched[i] ?? false),
+        punches: Array.from({ length: input.holes }, (_, i) => c.punches[i] ?? null),
       }))
     },
 
@@ -48,8 +48,9 @@ export function useCards() {
       setCards(cs => cs.filter(c => c.id !== id))
     },
 
-    toggleHole(id: string, index: number) {
-      update(id, c => ({ ...c, punched: c.punched.map((p, i) => (i === index ? !p : p)) }))
+    /** Punch a hole (pass where it landed) or undo it (pass null). */
+    setPunch(id: string, index: number, punch: Punch | null) {
+      update(id, c => ({ ...c, punches: c.punches.map((p, i) => (i === index ? punch : p)) }))
     },
   }
 }

@@ -1,12 +1,13 @@
 import { useId } from 'react'
-import type { Card } from '../types'
-import { accentOnWhite } from '../lib/color'
+import type { Card, Punch } from '../types'
+import { glintColor, inkOn } from '../lib/color'
+import { shapePath } from '../data/punchShapes'
 import PatternFill from './PatternFill'
 import Hole from './Hole'
 
 type Props = {
-  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punched' | 'pattern' | 'bg' | 'fg'>
-  onToggleHole?: (index: number) => void
+  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punches' | 'pattern' | 'punchShape' | 'bg' | 'fg'>
+  onPunch?: (index: number, punch: Punch | null) => void
   /** Small extra controls (e.g. an edit button) shown in the label's corner. */
   actions?: React.ReactNode
 }
@@ -24,13 +25,14 @@ export function GiftIcon({ className = 'h-4 w-4' }: { className?: string }) {
 /** 5 columns fits a phone comfortably; bigger cards go to 6 so they don't get too tall. */
 const columnsFor = (n: number) => (n <= 4 ? n : n <= 25 ? 5 : 6)
 
-export default function PunchCard({ card, onToggleHole, actions }: Props) {
+export default function PunchCard({ card, onPunch, actions }: Props) {
   // useId gives a unique id per card so each card's SVG pattern doesn't clash with others.
   const patternId = 'pat' + useId().replace(/[^a-zA-Z0-9]/g, '')
-  const done = card.punched.filter(Boolean).length
-  const accent = accentOnWhite(card.fg, card.bg)
+  const done = card.punches.filter(Boolean).length
   const cols = columnsFor(card.holes)
-  const sparkleColors = [card.fg, accent, '#ffffff', card.bg]
+  const shape = shapePath(card.punchShape)
+  const ink = inkOn(card.bg)
+  const glint = glintColor(card.fg, card.bg)
 
   return (
     <article className="relative rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
@@ -62,17 +64,20 @@ export default function PunchCard({ card, onToggleHole, actions }: Props) {
         </div>
 
         <div
-          className="mt-4 mb-1 grid justify-items-center gap-x-3 gap-y-3 px-1"
+          className="mt-4 mb-1 grid justify-items-center gap-x-2.5 gap-y-2.5"
           style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
         >
-          {card.punched.map((p, i) => (
+          {card.punches.map((p, i) => (
             <Hole
               key={i}
               index={i}
-              punched={p}
-              accent={accent}
-              sparkleColors={sparkleColors}
-              onToggle={onToggleHole ? () => onToggleHole(i) : undefined}
+              punch={p}
+              shape={shape}
+              bg={card.bg}
+              ink={ink}
+              glint={glint}
+              patternId={patternId}
+              onChange={onPunch ? punch => onPunch(i, punch) : undefined}
             />
           ))}
         </div>
