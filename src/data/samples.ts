@@ -1,5 +1,6 @@
 import type { Card, PatternId, PunchShape } from '../types'
 import { findColorway } from './colorways'
+import { PATTERN_SCALE } from './patterns'
 import { newId } from '../lib/id'
 
 // Temporary demo cards — removed once the "Add card" form exists (step 4).
@@ -22,7 +23,7 @@ const make = (
     holes,
     punches: Array.from({ length: holes }, (_, i) => (i < done ? jitter() : null)),
     pattern,
-    patternScale: 1,
+    patternScale: PATTERN_SCALE.default,
     punchShape,
     bg: cw.bg,
     fg: cw.fg,

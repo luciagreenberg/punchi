@@ -1,4 +1,5 @@
 import type { Card } from '../types'
+import { PATTERN_SCALE, clampScale } from '../data/patterns'
 
 // Everything is stored under one localStorage key as JSON — like json.dump() to a file.
 // The version number lets a future update convert old data instead of breaking it.
@@ -15,8 +16,11 @@ export function loadCards(): Card[] | null {
     const data = JSON.parse(raw) as SavedData
     if (!Array.isArray(data.cards)) return null
     const cards = data.version < 2 ? data.cards.map(migrateV1) : data.cards
-    // Cards saved before the pattern-size setting existed get the default size.
-    return cards.filter(isCard).map(c => ({ ...c, patternScale: c.patternScale ?? 1 }))
+    // Cards saved before the pattern-size setting existed get the default size;
+    // sizes outside the current slider range are pulled back into it.
+    return cards
+      .filter(isCard)
+      .map(c => ({ ...c, patternScale: clampScale(c.patternScale ?? PATTERN_SCALE.default) }))
   } catch {
     // Corrupt JSON or storage blocked: start fresh rather than crash.
     return null
