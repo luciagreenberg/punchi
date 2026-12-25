@@ -1,0 +1,77 @@
+import { useId } from 'react'
+import type { Card } from '../types'
+import { accentOnWhite } from '../lib/color'
+import PatternFill from './PatternFill'
+import Hole from './Hole'
+
+type Props = {
+  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punched' | 'pattern' | 'bg' | 'fg'>
+  onToggleHole?: (index: number) => void
+  /** Small extra controls (e.g. an edit button) shown in the label's corner. */
+  actions?: React.ReactNode
+}
+
+export function GiftIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+    </svg>
+  )
+}
+
+/** 5 columns fits a phone comfortably; bigger cards go to 6 so they don't get too tall. */
+const columnsFor = (n: number) => (n <= 4 ? n : n <= 25 ? 5 : 6)
+
+export default function PunchCard({ card, onToggleHole, actions }: Props) {
+  // useId gives a unique id per card so each card's SVG pattern doesn't clash with others.
+  const patternId = 'pat' + useId().replace(/[^a-zA-Z0-9]/g, '')
+  const done = card.punched.filter(Boolean).length
+  const accent = accentOnWhite(card.fg, card.bg)
+  const cols = columnsFor(card.holes)
+
+  return (
+    <article className="relative overflow-hidden rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
+      <PatternFill id={patternId} pattern={card.pattern} bg={card.bg} fg={card.fg} />
+
+      <div className="relative p-4">
+        {/* The label: always white with black text, so the goal is readable on every design */}
+        <div className="rounded-2xl border-2 border-black bg-white px-4 py-3">
+          <div className="flex items-baseline gap-3">
+            <h2 className="min-w-0 flex-1 text-lg leading-snug font-bold break-words">
+              {card.goal || <span className="text-neutral-400">Your goal</span>}
+            </h2>
+            <span className="shrink-0 text-base font-semibold tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
+              {done} / {card.holes}
+            </span>
+            {actions}
+          </div>
+          {card.reward && (
+            <p className="mt-2 flex items-center gap-1.5 border-t border-dashed border-black/30 pt-2 text-sm">
+              <GiftIcon />
+              <span className="min-w-0 break-words">
+                <span className="font-semibold">Reward:</span> {card.reward}
+              </span>
+            </p>
+          )}
+        </div>
+
+        <div
+          className="mt-4 mb-1 grid justify-items-center gap-x-3 gap-y-3 px-1"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+        >
+          {card.punched.map((p, i) => (
+            <Hole
+              key={i}
+              index={i}
+              punched={p}
+              accent={accent}
+              onToggle={onToggleHole ? () => onToggleHole(i) : undefined}
+            />
+          ))}
+        </div>
+      </div>
+    </article>
+  )
+}
