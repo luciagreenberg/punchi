@@ -1,5 +1,5 @@
 import type { PatternId } from '../types'
-import { PATTERN_ANGLE, STRIPE_ANGLE } from '../data/patterns'
+import { PATTERN_ANGLE } from '../data/patterns'
 
 // 24×24 icon paths, scaled down inside the pattern tiles.
 const HEART =
@@ -35,7 +35,7 @@ function Tile({ pattern, scale, fg, id }: { pattern: PatternId; scale: number; f
   const common = {
     id,
     patternUnits: 'userSpaceOnUse' as const,
-    patternTransform: `rotate(${PATTERN_ANGLE}) scale(${scale})`,
+    patternTransform: `rotate(${PATTERN_ANGLE[pattern]}) scale(${scale})`,
   }
   switch (pattern) {
     case 'zigzag':
@@ -53,7 +53,7 @@ function Tile({ pattern, scale, fg, id }: { pattern: PatternId; scale: number; f
       )
     case 'stripes':
       return (
-        <pattern {...common} width="20" height="20" patternTransform={`rotate(${STRIPE_ANGLE}) scale(${scale})`}>
+        <pattern {...common} width="20" height="20">
           <rect width="9" height="20" fill={fg} />
         </pattern>
       )
