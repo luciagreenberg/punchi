@@ -15,7 +15,8 @@ export function loadCards(): Card[] | null {
     const data = JSON.parse(raw) as SavedData
     if (!Array.isArray(data.cards)) return null
     const cards = data.version < 2 ? data.cards.map(migrateV1) : data.cards
-    return cards.filter(isCard)
+    // Cards saved before the pattern-size setting existed get the default size.
+    return cards.filter(isCard).map(c => ({ ...c, patternScale: c.patternScale ?? 1 }))
   } catch {
     // Corrupt JSON or storage blocked: start fresh rather than crash.
     return null

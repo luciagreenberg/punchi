@@ -11,6 +11,7 @@ export type Punch = { x: number; y: number; r: number }
 /** The look of a card: what the "Add card" form lets you choose. */
 export type CardDesign = {
   pattern: PatternId
+  patternScale: number // size of the pattern: 1 = normal, 0.5 = half, 2.5 = 2.5× bigger
   punchShape: PunchShape
   bg: string // background color, hex like "#f8c8dc"
   fg: string // pattern color

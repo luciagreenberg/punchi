@@ -7,6 +7,7 @@ const STAR = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1
 
 type Props = {
   pattern: PatternId
+  scale?: number // 1 = normal size; bigger = chunkier pattern
   bg: string
   fg: string
   /** Must be unique on the page — SVG patterns are referenced by id. */
@@ -18,18 +19,19 @@ type Props = {
  * An SVG <pattern> is a small "tile" the browser repeats; because it's vector,
  * it stays crisp at any size or zoom level.
  */
-export default function PatternFill({ pattern, bg, fg, id }: Props) {
+export default function PatternFill({ pattern, scale = 1, bg, fg, id }: Props) {
   return (
     <svg className="absolute inset-0 h-full w-full" aria-hidden>
-      <defs>{pattern !== 'plain' && <Tile pattern={pattern} fg={fg} id={id} />}</defs>
+      <defs>{pattern !== 'plain' && <Tile pattern={pattern} scale={scale} fg={fg} id={id} />}</defs>
       <rect width="100%" height="100%" fill={bg} />
       {pattern !== 'plain' && <rect width="100%" height="100%" fill={`url(#${id})`} />}
     </svg>
   )
 }
 
-function Tile({ pattern, fg, id }: { pattern: PatternId; fg: string; id: string }) {
-  const common = { id, patternUnits: 'userSpaceOnUse' as const }
+function Tile({ pattern, scale, fg, id }: { pattern: PatternId; scale: number; fg: string; id: string }) {
+  // patternTransform scales the whole tile — lines get thicker and shapes bigger together.
+  const common = { id, patternUnits: 'userSpaceOnUse' as const, patternTransform: `scale(${scale})` }
   switch (pattern) {
     case 'zigzag':
       return (
@@ -46,7 +48,7 @@ function Tile({ pattern, fg, id }: { pattern: PatternId; fg: string; id: string 
       )
     case 'stripes':
       return (
-        <pattern {...common} width="20" height="20" patternTransform="rotate(45)">
+        <pattern {...common} width="20" height="20" patternTransform={`rotate(45) scale(${scale})`}>
           <rect width="9" height="20" fill={fg} />
         </pattern>
       )

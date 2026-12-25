@@ -6,7 +6,7 @@ import PatternFill from './PatternFill'
 import Hole from './Hole'
 
 type Props = {
-  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punches' | 'pattern' | 'punchShape' | 'bg' | 'fg'>
+  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punches' | 'pattern' | 'patternScale' | 'punchShape' | 'bg' | 'fg'>
   onPunch?: (index: number, punch: Punch | null) => void
   /** Small extra controls (e.g. an edit button) shown in the label's corner. */
   actions?: React.ReactNode
@@ -38,7 +38,7 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
     <article className="relative rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
       {/* Clip only the background, so sparkles can fly past the card's edge */}
       <div className="absolute inset-0 overflow-hidden rounded-[22px]">
-        <PatternFill id={patternId} pattern={card.pattern} bg={card.bg} fg={card.fg} />
+        <PatternFill id={patternId} pattern={card.pattern} scale={card.patternScale} bg={card.bg} fg={card.fg} />
       </div>
 
       <div className="relative p-4">

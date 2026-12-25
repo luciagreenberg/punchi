@@ -22,6 +22,7 @@ const make = (
     holes,
     punches: Array.from({ length: holes }, (_, i) => (i < done ? jitter() : null)),
     pattern,
+    patternScale: 1,
     punchShape,
     bg: cw.bg,
     fg: cw.fg,
