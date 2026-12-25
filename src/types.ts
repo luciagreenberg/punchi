@@ -1,3 +1,5 @@
+import type { FontId } from './data/fonts'
+
 export type PatternId = 'plain' | 'zigzag' | 'dots' | 'stripes' | 'checkers' | 'hearts' | 'stars'
 
 export type PunchShape = 'circle' | 'heart' | 'star' | 'flower' | 'moon' | 'sparkle' | 'clover' | 'diamond'
@@ -13,6 +15,7 @@ export type CardDesign = {
   pattern: PatternId
   patternScale: number // size of the pattern: 1 = normal, 0.5 = half, 2.5 = 2.5× bigger
   punchShape: PunchShape
+  font: FontId // font for the goal, count and reward
   bg: string // background color, hex like "#f8c8dc"
   fg: string // pattern color
   colorwayId?: string // which preset was picked (undefined = custom colors)

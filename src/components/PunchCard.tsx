@@ -2,11 +2,12 @@ import { useId } from 'react'
 import type { Card, Punch } from '../types'
 import { glintColor, inkOn } from '../lib/color'
 import { shapePath } from '../data/punchShapes'
+import { faceStyle, findFont } from '../data/fonts'
 import PatternFill from './PatternFill'
 import Hole from './Hole'
 
 type Props = {
-  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punches' | 'pattern' | 'patternScale' | 'punchShape' | 'bg' | 'fg'>
+  card: Pick<Card, 'goal' | 'reward' | 'holes' | 'punches' | 'pattern' | 'patternScale' | 'punchShape' | 'font' | 'bg' | 'fg'>
   onPunch?: (index: number, punch: Punch | null) => void
   /** Small extra controls (e.g. an edit button) shown in the label's corner. */
   actions?: React.ReactNode
@@ -41,6 +42,7 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
   const shape = shapePath(card.punchShape)
   const ink = inkOn(card.bg)
   const glint = glintColor(card.fg, card.bg)
+  const font = findFont(card.font)
 
   return (
     <article className="relative rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
@@ -53,19 +55,19 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
         {/* The label: always white with black text, so the goal is readable on every design */}
         <div className="rounded-2xl border-2 border-black bg-white px-4 py-3">
           <div className="flex items-start gap-3">
-            <h2 className="min-w-0 flex-1 font-display text-xl leading-snug font-medium break-words">
+            <h2 className="min-w-0 flex-1 leading-snug break-words" style={faceStyle(font, font.display, 1.25)}>
               {card.goal || <span className="text-neutral-400">Your goal</span>}
             </h2>
-            <span className="shrink-0 pt-px font-display text-lg font-medium tabular-nums" aria-label={`${done} of ${card.holes} punched`}>
+            <span className="shrink-0 pt-px tabular-nums" style={faceStyle(font, font.display, 1.125)} aria-label={`${done} of ${card.holes} punched`}>
               {done} / {card.holes}
             </span>
             {actions}
           </div>
           {card.reward && (
-            <p className="mt-2 flex items-center gap-1.5 border-t border-dashed border-black/30 pt-2 text-[15px] font-medium">
+            <p className="mt-2 flex items-center gap-1.5 border-t border-dashed border-black/30 pt-2" style={faceStyle(font, font.body, 0.9375)}>
               <GiftIcon />
               <span className="min-w-0 break-words">
-                <span className="font-extrabold">Reward:</span> {card.reward}
+                <span style={{ fontWeight: font.strong }}>Reward:</span> {card.reward}
               </span>
             </p>
           )}

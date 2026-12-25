@@ -37,6 +37,7 @@ export default function Gallery() {
                   punches: [{ x: -0.12, y: 0.08, r: -8 }, { x: 0.1, y: -0.1, r: 10 }, null, null, null],
                   pattern,
                   patternScale: scale,
+                  font: 'fredoka',
                   punchShape: PUNCH_SHAPES[(gi + ci) % PUNCH_SHAPES.length].id,
                   bg: cw.bg,
                   fg: cw.fg,

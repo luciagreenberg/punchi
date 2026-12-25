@@ -1,5 +1,6 @@
 import type { Card } from '../types'
 import { PATTERN_SCALE, clampScale } from '../data/patterns'
+import { DEFAULT_FONT, findFont } from '../data/fonts'
 
 // Everything is stored under one localStorage key as JSON — like json.dump() to a file.
 // The version number lets a future update convert old data instead of breaking it.
@@ -20,7 +21,11 @@ export function loadCards(): Card[] | null {
     // sizes outside the current slider range are pulled back into it.
     return cards
       .filter(isCard)
-      .map(c => ({ ...c, patternScale: clampScale(c.patternScale ?? PATTERN_SCALE.default) }))
+      .map(c => ({
+        ...c,
+        patternScale: clampScale(c.patternScale ?? PATTERN_SCALE.default),
+        font: c.font ? findFont(c.font).id : DEFAULT_FONT, // cards from before fonts existed
+      }))
   } catch {
     // Corrupt JSON or storage blocked: start fresh rather than crash.
     return null

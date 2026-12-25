@@ -11,6 +11,8 @@ import PunchShapePicker from './PunchShapePicker'
 import PatternPicker from './PatternPicker'
 import ColorwayPicker from './ColorwayPicker'
 import FitPreview from './FitPreview'
+import FontPicker from './FontPicker'
+import { DEFAULT_FONT, type FontId } from '../../data/fonts'
 import { Section } from './ui'
 
 const GOAL_MAX = 60
@@ -35,6 +37,7 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
   const [reward, setReward] = useState(initial?.reward ?? '')
   const [holes, setHoles] = useState(initial?.holes ?? 10)
   const [punchShape, setPunchShape] = useState<PunchShape>(initial?.punchShape ?? 'heart')
+  const [font, setFont] = useState<FontId>(initial?.font ?? DEFAULT_FONT)
   const [pattern, setPattern] = useState<PatternId>(initial?.pattern ?? 'hearts')
   const [patternScale, setPatternScale] = useState(initial?.patternScale ?? PATTERN_SCALE.default)
   const [colors, setColors] = useState({
@@ -61,6 +64,7 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
       reward: reward.trim() || undefined,
       holes,
       punchShape,
+      font,
       pattern,
       patternScale,
       ...colors,
@@ -88,7 +92,7 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
         <div className="mx-auto max-w-md px-4 pt-1 pb-3">
           <FitPreview maxHeight={170}>
             <PunchCard
-              card={{ goal: trimmedGoal, reward: reward.trim(), holes, punches, punchShape, pattern, patternScale, bg: colors.bg, fg: colors.fg }}
+              card={{ goal: trimmedGoal, reward: reward.trim(), holes, punches, punchShape, font, pattern, patternScale, bg: colors.bg, fg: colors.fg }}
               onPunch={
                 editing
                   ? undefined
@@ -131,6 +135,10 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
             aria-label="Reward"
             className="h-14 w-full rounded-2xl border-2 border-black px-4 text-lg outline-none placeholder:text-neutral-400 focus:ring-2 focus:ring-black focus:ring-offset-2"
           />
+        </Section>
+
+        <Section title="Font">
+          <FontPicker value={font} onChange={setFont} />
         </Section>
 
         <Section title="Punch holes" hint={`${holes} hole${holes === 1 ? '' : 's'}`}>
