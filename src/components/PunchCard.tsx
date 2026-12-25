@@ -30,10 +30,14 @@ export default function PunchCard({ card, onToggleHole, actions }: Props) {
   const done = card.punched.filter(Boolean).length
   const accent = accentOnWhite(card.fg, card.bg)
   const cols = columnsFor(card.holes)
+  const sparkleColors = [card.fg, accent, '#ffffff', card.bg]
 
   return (
-    <article className="relative overflow-hidden rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
-      <PatternFill id={patternId} pattern={card.pattern} bg={card.bg} fg={card.fg} />
+    <article className="relative rounded-3xl border-2 border-black shadow-[0_3px_0_0_#000]">
+      {/* Clip only the background, so sparkles can fly past the card's edge */}
+      <div className="absolute inset-0 overflow-hidden rounded-[22px]">
+        <PatternFill id={patternId} pattern={card.pattern} bg={card.bg} fg={card.fg} />
+      </div>
 
       <div className="relative p-4">
         {/* The label: always white with black text, so the goal is readable on every design */}
@@ -67,6 +71,7 @@ export default function PunchCard({ card, onToggleHole, actions }: Props) {
               index={i}
               punched={p}
               accent={accent}
+              sparkleColors={sparkleColors}
               onToggle={onToggleHole ? () => onToggleHole(i) : undefined}
             />
           ))}

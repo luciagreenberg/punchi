@@ -2,20 +2,14 @@ import { useState } from 'react'
 import TabBar, { type Tab } from './components/TabBar'
 import PunchCard from './components/PunchCard'
 import Gallery from './components/Gallery'
-import { SAMPLE_CARDS } from './data/samples'
+import { useCards } from './lib/useCards'
 
 export default function App() {
   // Plain React state instead of a router: two tabs don't need URLs.
   const [tab, setTab] = useState<Tab>('active')
-  // Step 2: demo cards held in memory only (punches reset on reload). Saving comes in step 3.
-  const [cards, setCards] = useState(SAMPLE_CARDS)
+  const { cards, toggleHole } = useCards()
 
   if (import.meta.env.DEV && location.search.includes('gallery')) return <Gallery />
-
-  const toggleHole = (cardId: string, index: number) =>
-    setCards(cs =>
-      cs.map(c => (c.id === cardId ? { ...c, punched: c.punched.map((p, i) => (i === index ? !p : p)) } : c)),
-    )
 
   return (
     <div className="min-h-full">

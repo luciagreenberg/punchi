@@ -1,11 +1,12 @@
 import type { Card, PatternId } from '../types'
 import { findColorway } from './colorways'
+import { newId } from '../lib/id'
 
 // Temporary demo cards for step 2 — replaced by saved cards in step 3.
 const make = (goal: string, holes: number, done: number, pattern: PatternId, colorwayId: string, reward?: string): Card => {
   const cw = findColorway(colorwayId)!
   return {
-    id: crypto.randomUUID(),
+    id: newId(),
     goal,
     reward,
     holes,
