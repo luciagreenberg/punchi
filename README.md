@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# Punchi ⭐
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Cute digital punch cards for habits. A Progressive Web App (PWA): install it on your phone's
+home screen and it works offline. All data stays on the device (localStorage) — no accounts, no backend.
 
-Currently, two official plugins are available:
+## Run it on your computer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+You need [Node.js](https://nodejs.org) (version 20 or newer).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install      # download dependencies (like pip install -r requirements.txt)
+npm run dev      # start a dev server at http://localhost:5173 (reloads as you edit)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Test the real, installable/offline version:
+
+```bash
+npm run build    # build into dist/
+npm run preview  # serve dist/ at http://localhost:4173
+```
+
+Dev-only page with every colorway: http://localhost:5173/?gallery
+
+## Deploying
+
+Pushing to `main` on GitHub runs `.github/workflows/deploy.yml`, which builds the app and publishes it to
+GitHub Pages at `https://<your-username>.github.io/<repo-name>/`.
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+
+## Where things are
+
+| Path | What |
+|------|------|
+| `src/App.tsx` | Tabs, which screen is open, completion → celebration |
+| `src/lib/useCards.ts` | All card data + actions (add, edit, delete, punch, complete); saves automatically |
+| `src/lib/storage.ts` | Saving/loading from localStorage, with versioned migrations |
+| `src/components/PunchCard.tsx`, `Hole.tsx` | A card and its punch spots |
+| `src/components/form/` | Add/Edit form and its pickers (holes, shape, font, pattern, colors, custom color) |
+| `src/data/` | Colorways, patterns (size range + tilt), punch shapes, fonts |
+| `vite.config.ts` | Build + PWA settings (manifest, offline caching) |
