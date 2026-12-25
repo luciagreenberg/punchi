@@ -6,7 +6,7 @@ export const PATTERN_SCALE = { min: 1.2, max: 3.2, step: 0.1, default: 1.6 }
 /** Keep a size inside the slider's range (e.g. for cards saved with an older range). */
 export const clampScale = (s: number) => Math.min(PATTERN_SCALE.max, Math.max(PATTERN_SCALE.min, s))
 
-// Tilt (degrees) per pattern. Dots, hearts and stars are tilted so their rows
+// Tilt (degrees, negative = counter-clockwise) per pattern. Dots, hearts and stars are tilted so their rows
 // don't line up with the punch holes; zig zag and checkers stay straight.
 export const PATTERN_ANGLE: Record<PatternId, number> = {
   plain: 0,
@@ -14,8 +14,8 @@ export const PATTERN_ANGLE: Record<PatternId, number> = {
   dots: 15,
   stripes: 45,
   checkers: 0,
-  hearts: 15,
-  stars: 15,
+  hearts: -20,
+  stars: -20,
 }
 
 export const PATTERNS: { id: PatternId; label: string }[] = [
