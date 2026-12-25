@@ -12,6 +12,7 @@ import PatternPicker from './PatternPicker'
 import ColorwayPicker from './ColorwayPicker'
 import FitPreview from './FitPreview'
 import FontPicker from './FontPicker'
+import CustomColorPicker from './CustomColorPicker'
 import { DEFAULT_FONT, type FontId } from '../../data/fonts'
 import { Section } from './ui'
 
@@ -46,6 +47,7 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
     fg: initial?.fg ?? DEFAULT_COLORWAY.fg,
   })
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [customOpen, setCustomOpen] = useState(false)
 
   // Preview punches: an edited card shows its real punches; a new card starts with
   // one sample punch so you can see the shape. Tapping the new-card preview tries it out.
@@ -171,7 +173,13 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
           <ColorwayPicker
             selectedId={colors.colorwayId}
             pattern={pattern}
+            bg={colors.bg}
+            fg={colors.fg}
             onPick={cw => setColors({ colorwayId: cw.id, bg: cw.bg, fg: cw.fg })}
+            onCustom={() => {
+              setColors(c => ({ ...c, colorwayId: undefined })) // start from the current colors
+              setCustomOpen(true)
+            }}
           />
         </Section>
 
@@ -185,6 +193,15 @@ export default function CardForm({ initial, onSave, onCancel, onDelete }: Props)
           </button>
         )}
       </form>
+
+      {customOpen && (
+        <CustomColorPicker
+          bg={colors.bg}
+          fg={colors.fg}
+          onChange={c => setColors({ colorwayId: undefined, ...c })}
+          onClose={() => setCustomOpen(false)}
+        />
+      )}
 
       {confirmDelete && onDelete && (
         <ConfirmDialog
