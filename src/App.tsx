@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Card } from './types'
 import TabBar, { type Tab } from './components/TabBar'
 import ActiveView from './components/ActiveView'
+import FinishedView from './components/FinishedView'
+import Celebration from './components/Celebration'
 import CardForm from './components/form/CardForm'
 import Gallery from './components/Gallery'
 import { useCards } from './lib/useCards'
@@ -13,11 +15,27 @@ export default function App() {
   // Plain React state instead of a router: two tabs don't need URLs.
   const [tab, setTab] = useState<Tab>('active')
   const [form, setForm] = useState<FormState>(null)
-  const { cards, addCard, editCard, deleteCard, setPunch } = useCards()
+  const { cards, addCard, editCard, deleteCard, setPunch, completeCard } = useCards()
+  const [celebratingId, setCelebratingId] = useState<string | null>(null)
+
+  // When an active card has every hole punched, wait a moment (so the last punch
+  // animation can play), then mark it finished and celebrate. If the last punch
+  // is undone during that moment, `filledId` changes and the timer is cancelled.
+  const filledId = cards.find(c => !c.completedAt && c.punches.every(Boolean))?.id
+  useEffect(() => {
+    if (!filledId) return
+    const t = setTimeout(() => {
+      completeCard(filledId)
+      setCelebratingId(filledId)
+    }, 800)
+    return () => clearTimeout(t)
+  }, [filledId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (import.meta.env.DEV && location.search.includes('gallery')) return <Gallery />
 
   const activeCards = cards.filter(c => !c.completedAt)
+  const finishedCards = cards.filter(c => c.completedAt)
+  const celebrating = cards.find(c => c.id === celebratingId)
 
   return (
     <div className="min-h-full">
@@ -37,10 +55,22 @@ export default function App() {
             onPunch={setPunch}
           />
         ) : (
-          <p className="mt-10 text-center text-neutral-500">Finished cards will show up here.</p>
+          <FinishedView cards={finishedCards} onDelete={deleteCard} />
         )}
       </main>
       <TabBar tab={tab} onChange={setTab} />
+
+      {celebrating && (
+        <Celebration
+          card={celebrating}
+          onClose={() => setCelebratingId(null)}
+          onViewFinished={() => {
+            setCelebratingId(null)
+            setTab('finished')
+            window.scrollTo(0, 0)
+          }}
+        />
+      )}
 
       {form && (
         <CardForm

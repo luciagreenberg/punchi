@@ -46,6 +46,11 @@ export function useCards() {
       setCards(cs => cs.filter(c => c.id !== id))
     },
 
+    /** Mark a card finished — only if every hole really is punched. */
+    completeCard(id: string) {
+      update(id, c => (c.completedAt || !c.punches.every(Boolean) ? c : { ...c, completedAt: Date.now() }))
+    },
+
     /** Punch a hole (pass where it landed) or undo it (pass null). */
     setPunch(id: string, index: number, punch: Punch | null) {
       update(id, c => ({ ...c, punches: c.punches.map((p, i) => (i === index ? punch : p)) }))

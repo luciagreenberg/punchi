@@ -11,6 +11,8 @@ type Props = {
   onPunch?: (index: number, punch: Punch | null) => void
   /** Small extra controls (e.g. an edit button) shown in the label's corner. */
   actions?: React.ReactNode
+  /** Anything drawn on top of the card (e.g. the "Completed" stamp). */
+  overlay?: React.ReactNode
 }
 
 export function PencilIcon({ className = 'h-5 w-5' }: { className?: string }) {
@@ -34,7 +36,7 @@ export function GiftIcon({ className = 'h-4 w-4' }: { className?: string }) {
 /** 5 columns fits a phone comfortably; bigger cards go to 6 so they don't get too tall. */
 const columnsFor = (n: number) => (n <= 4 ? n : n <= 25 ? 5 : 6)
 
-export default function PunchCard({ card, onPunch, actions }: Props) {
+export default function PunchCard({ card, onPunch, actions, overlay }: Props) {
   // useId gives a unique id per card so each card's SVG pattern doesn't clash with others.
   const patternId = 'pat' + useId().replace(/[^a-zA-Z0-9]/g, '')
   const done = card.punches.filter(Boolean).length
@@ -53,7 +55,7 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
 
       <div className="relative p-4">
         {/* The label: always white with black text, so the goal is readable on every design */}
-        <div className="rounded-2xl border-2 border-black bg-white px-4 py-3">
+        <div className="rounded-2xl border-2 border-black bg-white px-4 py-3 text-left">
           <div className="flex items-start gap-3">
             <h2 className="min-w-0 flex-1 leading-snug break-words" style={faceStyle(font, font.display, 1.25)}>
               {card.goal || <span className="text-neutral-400">Your goal</span>}
@@ -92,6 +94,7 @@ export default function PunchCard({ card, onPunch, actions }: Props) {
           ))}
         </div>
       </div>
+      {overlay}
     </article>
   )
 }
