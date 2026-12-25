@@ -1,7 +1,7 @@
 import type { PatternId } from '../types'
 
 // Pattern size slider range (1 = the pattern tiles' drawn size)
-export const PATTERN_SCALE = { min: 0.8, max: 2.8, step: 0.1, default: 1.2 }
+export const PATTERN_SCALE = { min: 1.2, max: 3.2, step: 0.1, default: 1.6 }
 
 /** Keep a size inside the slider's range (e.g. for cards saved with an older range). */
 export const clampScale = (s: number) => Math.min(PATTERN_SCALE.max, Math.max(PATTERN_SCALE.min, s))
