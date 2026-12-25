@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB04A"/><stop offset="1" stop-color="#FF7A2E"/></linearGradient>
+    <filter id="blur" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <rect width="512" height="512" fill="#FFC6DD"/>
+  <g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+    <polygon points="256.0,84.0 290.7,148.3 362.5,161.4 312.1,214.2 321.8,286.6 256.0,255.0 190.2,286.6 199.9,214.2 149.5,161.4 221.3,148.3" fill="#E85F1C" fill-opacity=".3" stroke="#E85F1C" stroke-opacity=".3" stroke-width="52" stroke-linejoin="round"/>
+    <polygon points="256.0,74.0 290.7,138.3 362.5,151.4 312.1,204.2 321.8,276.6 256.0,245.0 190.2,276.6 199.9,204.2 149.5,151.4 221.3,138.3" fill="#E85F1C" stroke="#E85F1C" stroke-width="52" stroke-linejoin="round"/>
+    <polygon points="256.0,74.0 290.7,138.3 362.5,151.4 312.1,204.2 321.8,276.6 256.0,245.0 190.2,276.6 199.9,204.2 149.5,151.4 221.3,138.3" fill="url(#g)" stroke="url(#g)" stroke-width="36" stroke-linejoin="round"/>
+    <text x="256" y="420" text-anchor="middle" font-family="Sniglet" font-weight="800" font-size="104" letter-spacing="-1" fill="#fff">Punchi</text>
+  </g>
+</svg>

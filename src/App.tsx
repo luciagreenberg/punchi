@@ -44,7 +44,7 @@ export default function App() {
         style={{ paddingTop: 'max(1.5rem, env(safe-area-inset-top))' }}
       >
         <h1 className="mb-6 font-display text-4xl font-semibold">
-          {tab === 'active' ? 'Punch Cards' : 'Finished'}
+          {tab === 'active' ? 'Punchi' : 'Finished'}
         </h1>
 
         {tab === 'active' ? (
